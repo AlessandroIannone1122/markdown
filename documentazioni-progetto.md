@@ -2,9 +2,9 @@
 
 > **Come compilare questo template:** inserisci solo `{{DA COMPILARE: Nome e Cognome}}` e `{{DA COMPILARE: Classe}}`. Il resto del documento è già impostato come base per le prossime esercitazioni.
 
-**Autore:** `Alessandro Iannone'
-**Classe:** `4F'
-**Stato avanzamento:** Lezione 1 — Analisi iniziale
+**Autore:** `Alessandro Iannone`
+**Classe:** `4F`
+**Stato avanzamento:** Lezione 2 — Diagramma dei casi d'uso
 
 ---
 
@@ -37,19 +37,36 @@ Il sistema supporta la gestione di base di una biblioteca scolastica: consultazi
 ---
 
 ## 3. Diagramma dei Casi d'Uso
-*(Da completare nella Lezione 2 con Mermaid)*
 
----
+```mermaid
+flowchart LR
+    Studente(["🎓 Studente"])
+    Docente(["👩‍🏫 Docente"])
+    Biblio(["📚 Bibliotecario"])
 
-## 4. Diagramma delle Classi
-*(Da completare nella Lezione 3 con Mermaid)*
+    subgraph SistemaBiblioteca ["Sistema Gestione Biblioteca Scolastica"]
+        UC1(["Consultare catalogo e cercare risorse"])
+        UC2(["Richiedere prestito"])
+        UC3(["Registrare prestito"])
+        UC4(["Registrare restituzione"])
+        UC5(["Verificare disponibilità copia"])
+        UC6(["Segnalare ritardo / sollecito"])
+    end
 
----
+    Studente --> UC1
+    Studente --> UC2
+    Docente --> UC1
+    Docente --> UC2
+    Biblio --> UC1
+    Biblio --> UC3
+    Biblio --> UC4
 
-## 5. Diagramma di Sequenza
-*(Da completare nella Lezione 4 con Mermaid)*
+    UC2 -.->|"&lt;&lt;include&gt;&gt;"| UC5
+    UC3 -.->|"&lt;&lt;include&gt;&gt;"| UC5
+    UC6 -.->|"&lt;&lt;extend&gt;&gt;"| UC4
 
----
+    classDef actor fill:#1e3a8a,stroke:#3b82f6,color:#fff,stroke-width:2px;
+    classDef usecase fill:#2563eb,stroke:#1d4ed8,color:#fff,stroke-width:2px;
 
-## 6. Diagrammi di Componente e Deployment
-*(Da completare nella Lezione 5 con Mermaid)*
+    class Studente,Docente,Biblio actor;
+    class UC1,UC2,UC3,UC4,UC5,UC6 usecase;
